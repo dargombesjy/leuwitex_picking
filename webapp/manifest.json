@@ -1,0 +1,132 @@
+{
+  "_version": "1.73.1",
+  "sap.app": {
+    "id": "picking.picking",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.2",
+      "toolsId": "8c4832c6-b010-48ad-b241-04ae39d53d16"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zlut_wm_sb_picking/srvd/sap/zlut_wm_sd_picking/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ZLUT_MM_SEM_CNFPKNG-manage": {
+          "semanticObject": "ZLUT_MM_SEM_CNFPKNG",
+          "action": "manage",
+          "title": "{{ZLUT_MM_SEM_CNFPKNG-manage.flpTitle}}",
+          "subTitle": "{{ZLUT_MM_SEM_CNFPKNG-manage.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.136.12",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "picking.picking.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "picking.picking.view",
+        "async": true,
+        "viewPath": "picking.picking.view"
+      },
+      "routes": [
+        {
+          "name": "Routepicking",
+          "pattern": ":?query:",
+          "target": [
+            "Targetpicking"
+          ]
+        }
+      ],
+      "targets": {
+        "Targetpicking": {
+          "id": "picking",
+          "name": "picking"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "picking.picking.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "generationParameters": {
+    "generationDate": "Tue Feb 03 2026 14:32:53 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://my430631.s4hana.cloud.sap/sap/opu/odata4/sap/zlut_wm_sb_picking/srvd/sap/zlut_wm_sd_picking/0001/",
+    "appName": "picking",
+    "appTitle": "Confirm Picking",
+    "appDescription": "Confirm Picking",
+    "appNamespace": "picking",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.136.12",
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.20.2",
+    "template": "Basic V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

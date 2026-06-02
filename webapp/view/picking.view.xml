@@ -1,0 +1,178 @@
+<mvc:View controllerName="picking.picking.controller.picking"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:ndc="sap.ndc"
+    displayBlock="true">
+    
+    <m:Page id="idTransferPage" title="Confirm Picking">
+        <m:content>
+            <f:SimpleForm id="idHeaderForm" 
+                          layout="ResponsiveGridLayout"
+                          editable="true"
+                          title="Transfer Destination Data"
+                          columnsL="2"
+                          columnsM="2"
+                          class="sapUiSmallMarginTop">
+                <f:content>
+                    <m:Label id="idLabelBarcode" text="Barcode ID" />
+                    <m:HBox id="idBarcodeBox">
+                        <m:Input id="idBarcodeIdInput" 
+                                 value="{local>/barcodeId}" 
+                                 placeholder="Scan or type barcode..."
+                                 submit="onSearch"
+                                 width="100%" />
+                        <ndc:BarcodeScannerButton
+                            id="idBarcodeScannerBtn"
+                            provideFallback="true" 
+                            scanSuccess="onBarcodeScanSuccess"
+                            scanFail="onBarcodeScanFail" />
+                    </m:HBox>
+
+                    <m:Label id="idLabelWhse" text="Warehouse Number" required="true" />
+                    <m:Input id="idInputWhse" 
+                             value="{local>/warehouse}" 
+                             placeholder="1PK1" />
+
+                    <m:Label id="idDelivNum" text="Delivery Num." required="true" />
+                    <m:Input id="idInputDelnum" 
+                             value="{local>/deliverynumber}" 
+                             placeholder=" " />
+
+                    <m:Label id="idDelivItem" text="Delivery Item" required="true" />
+                    <m:Input id="idInputDelivitem" 
+                             value="{local>/deliveryitem}" 
+                             placeholder=" " />
+
+                    <!-- <m:Label id="idLabelProcType" text="Whse Proc. Type" required="true" />
+                    <m:Input id="idInputProcType" 
+                             value="{local>/processType}" 
+                             placeholder=" " />
+
+                    <m:Label id="idLabelDestSection" text="Dest. Storage Section" required="true" />
+                    <m:Input id="idInputDestSection" 
+                             value="{local>/destinationSection}" 
+                             placeholder=" " />
+                    
+                    <<m:Label id="idLabelHandlingUnit" text="Dest. Handling Unit" />
+                    <m:Input id="idInputHandlingUnit" 
+                             value="{local>/handlingUnit}" 
+                             placeholder=" " /> -->
+                    
+                    <m:Label id="idLabelHandlingUnit" text="Dest. Handling Unit" />
+                    <m:Input id="idInputHandlingUnit" 
+                             value="{local>/handlingUnit}" 
+                             placeholder=" " />
+
+                    <m:Label id="idLabelnewHU" text="New Handling Unit"  />
+                    <m:CheckBox id="idCheckUrgent" 
+                                selected="{local>/newHU}" />
+                    
+                </f:content>
+            </f:SimpleForm>
+
+            <m:Table id="idItemTable"
+                items="{local>/tableData}"
+                mode="MultiSelect"
+                class="sapUiMediumMarginTop"
+                sticky="HeaderToolbar,ColumnHeaders">
+            
+            <m:headerToolbar>
+                <m:OverflowToolbar id="idTableToolbar">
+                    <m:Title id="idTableTitle" 
+                            text="Transfer Items (Filtered by Scan)" 
+                            level="H2"/>
+                    <m:ToolbarSpacer id="idTableToolbarSpacer"/>
+                    <m:Label id="idItemCountLabel" 
+                            text="Total Items: {local>/tableData/length}" />
+                    <m:Button id="idBtnDebug"
+                            icon="sap-icon://inspect"
+                            type="Transparent"
+                            press="onDebugData"/>
+                    <m:Button id="idBtnRefresh" 
+                            icon="sap-icon://refresh" 
+                            type="Transparent"
+                            press="onRefreshTable"/>
+                </m:OverflowToolbar>
+            </m:headerToolbar>
+
+            <m:columns>
+                <m:Column id="idColMaterial" width="15em">
+                    <m:Text id="idTxtColMaterial" text="Material" />
+                </m:Column>
+                <m:Column id="idColBatch" minScreenWidth="Tablet" demandPopin="true">
+                    <m:Text id="idTxtColBatch" text="Batch" />
+                </m:Column>
+                <m:Column id="idColBarcode">
+                    <m:Text id="idTxtColBarcode" text="Barcode ID" />
+                </m:Column>
+                <m:Column id="idColStockType">
+                    <m:Text id="idTxtStockType" text="Stock Type" />
+                </m:Column>
+                <m:Column id="idColQty" hAlign="End">
+                    <m:Text id="idTxtColQty" text="Quantity" />
+                </m:Column>
+                <m:Column id="idColUnit" hAlign="Center">
+                    <m:Text id="idTxtColUnit" text="Unit" />
+                </m:Column>
+                <m:Column id="idColSType">
+                    <m:Text id="idTxtColSType" text="Storage Type" />
+                </m:Column>
+                <m:Column id="idColSSection">
+                    <m:Text id="idTxtColSSection" text="Storage Section" />
+                </m:Column>
+                <m:Column id="idColSBin">
+                    <m:Text id="idTxtColSBin" text="Storage Bin" />
+                </m:Column>
+
+                <m:Column id="idColSHU">
+                    <m:Text id="idTxtColSHU" text="Handling Unit" />
+                </m:Column>
+            </m:columns>
+
+            <m:items>
+                <m:ColumnListItem id="idItemTemplate" type="Active">
+                    <m:cells>
+                        <m:ObjectIdentifier id="idCellMaterial"
+                            title="{local>Material}"
+                            text="{local>MaterialText}" />
+                        <m:Text id="idCellBatch" text="{local>Batch}" />
+                        <m:Text id="idCellBarcode" text="{local>Barcode}" />
+                        <m:Text id="idCellStockType" text="{local>EWMStockType}" />
+                        <m:ObjectNumber id="idCellQty"
+                            number="{
+                                path: 'local>EWMStockQuantityInBaseUnit',
+                                type: 'sap.ui.model.type.Float',
+                                formatOptions: { decimals: 3, groupingEnabled: true }
+                            }" />
+                        <m:Text id="idCellUnit" text="{local>EWMStockQuantityBaseUnit}" />
+                        <m:Text id="idCellSType" text="{local>EWMStorageType}" />
+                        <m:Text id="idCellSSection" text="{local>EWMStorageSection}" />
+                        <m:Text id="idCellSBin" text="{local>EWMStorageBin}" />
+                        <m:Text id="idCellHU" text="{local>HandlingUnit}" />
+                    </m:cells>
+                </m:ColumnListItem>
+            </m:items>
+
+            <m:noData>
+                <m:IllustratedMessage id="idNoDataMsg"
+                    illustrationType="sapIllus-NoSearchResults"
+                    title="No Data"
+                    description="Scan atau masukkan Barcode ID untuk mencari data." />
+            </m:noData>
+        </m:Table>
+            
+        </m:content>
+        
+        <m:footer>
+            <m:Toolbar id="idFooterToolbar">
+                <m:ToolbarSpacer id="idFooterSpacer"/> 
+                <m:Button id="idBtnPost" 
+                          text="Post Picking" 
+                          type="Emphasized" 
+                          icon="sap-icon://shipping-status"
+                          press="onPostTransfer" />
+            </m:Toolbar>
+        </m:footer>
+    </m:Page>
+</mvc:View>
