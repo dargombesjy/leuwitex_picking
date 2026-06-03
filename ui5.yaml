@@ -18,8 +18,8 @@ server:
         backend:
           - authenticationType: reentranceTicket # SAML support for vscode
             path: /sap
-            url: https://my430631.s4hana.cloud.sap
-            destination: S4HC_SAML_my430631
+            url: https://my430621.s4hana.cloud.sap  #https://my430631.s4hana.cloud.sap
+            # destination: S4HC_SAML_my430631
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:
