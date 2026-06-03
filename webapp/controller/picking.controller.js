@@ -63,9 +63,9 @@ sap.ui.define([
 
             oView.setBusy(true);
 
-            const oListBinding = oModel.bindList("/" + ENTITY_SET, undefined, undefined, [
-                new Filter("Barcode", FilterOperator.EQ, sBarcode)
-            ]);
+            // const oListBinding = oModel.bindList("/" + ENTITY_SET, undefined, undefined, [
+            //     new Filter("Barcode", FilterOperator.EQ, sBarcode)
+            // ]);
 
             // oListBinding.requestContexts(0, 1).then(function (aContexts) {
             //     oView.setBusy(false);
@@ -88,14 +88,15 @@ sap.ui.define([
             //     MessageBox.error("Search failed: " + oError.message);
             // });
 
+            const oListBinding = oModel.bindList("/" + ENTITY_SET, null, null, null);
             try {
-                var aContexts = await oListBinding.requestContexts(0, 1);
+                var aContexts = await oListBinding.requestContexts();
                 if (aContexts.length === 0) {
                     MessageBox.error("No stock data found for Barcode: " + sBarcode);
                     return;
                 }
             } catch (oError) {
-
+                console.log("error")
             }
 
         },
@@ -282,7 +283,7 @@ sap.ui.define([
             var oListBinding = oModel.bindList("/ZLUT_WM_C_TRANSFERINT", null, null, null, {});
 
             try {
-                const aContext = await oListBinding.requestContexts();
+                const aContexts = await oListBinding.requestContexts();
 
             } catch (oError) {
 
